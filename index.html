@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Date: alerts for BSc CS students</title>
+<meta name="claude:search" content="A tracker of internships, fellowships, jobs and MCA entry for BSc Computer Science students in India, sorted by closing date. Search, filter, save items, see closing-soon alerts, add calendar reminders and add your own listings.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1a1f4d;--mute:#585e82;--line:#d5d9ea;--hot:#f2a900;--on:#1a1f4d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11142b;--card:#1a1e3d;--ink:#eef0ff;--mute:#a9aecf;--line:#333963;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#11142b;--card:#1a1e3d;--ink:#eef0ff;--mute:#a9aecf;--line:#333963;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 1rem}
+h1,h2,.d b{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:2.6rem;margin:0}h2{margin:2rem 0 .5rem}
+p{margin:.4rem 0;color:var(--mute)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.5rem .7rem;min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.bar input{flex:1 1 14rem}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--hot);color:var(--on);border-color:var(--hot)}
+#alert{background:var(--hot);color:var(--on);padding:.8rem 1rem;border-radius:6px;font-weight:600}
+.row{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.d b{display:block;font-size:2rem}.d span{font-size:.8rem;color:var(--mute)}
+h3{margin:0;font-size:1.05rem}
+.act{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.4rem}
+a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Last Date</h1>
+<p>Internships, fellowships, jobs and MCA entry for BSc Computer Science students in India, nearest deadline first. Dates were collected on 30 December 2026, partly from third-party listings. Confirm each one on the official page before you rely on it.</p>
+<div id="alert" role="status"></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Search: research, AI, MCA…" aria-label="Search">
+<select id="t" aria-label="Type"><option value="">All types</option><option>Internship</option><option>Fellowship</option><option>Job</option><option>Admission</option></select>
+<button id="s" aria-pressed="false">Saved only</button>
+<button id="w">Alert me for this search</button>
+</div>
+<div id="list"></div>
+
+<h2>Add one you found</h2>
+<form id="f" class="bar">
+<input name="n" required placeholder="Name" aria-label="Name">
+<select name="t" aria-label="Type"><option>Internship</option><option>Fellowship</option><option>Job</option></select>
+<input name="d" type="date" aria-label="Last date">
+<input name="u" type="url" placeholder="Link" aria-label="Link">
+<button>Add to my list</button>
+</form>
+
+<h2>Where to find more, with email alerts</h2>
+<p><strong>MCA and MSc CS entrances:</strong> Track <a href="https://nimcet.admissions.nic.in/" target="_blank" rel="noopener">NIMCET</a> for MCA admissions at participating NITs/IIITs, <a href="https://cetcell.mahacet.org/" target="_blank" rel="noopener">MAH-MCA-CET</a> for Maharashtra MCA admissions, and <a href="https://nta.gov.in/exams/cuet-pg" target="_blank" rel="noopener">CUET (PG)</a> for participating universities’ postgraduate programmes. For Delhi University’s MSc Computer Science, check the <a href="https://cs.du.ac.in/admission/mcs/" target="_blank" rel="noopener">department admission page</a> and programme-specific requirements. Paper codes, degree/subject requirements and accepted mathematics coursework vary; confirm them in each current bulletin before applying.</p>
+<p>Create a saved search on these sites to get new openings by email or app notification:
+<a href="https://internshala.com" target="_blank" rel="noopener">Internshala</a>,
+<a href="https://unstop.com" target="_blank" rel="noopener">Unstop</a>,
+<a href="https://www.linkedin.com/jobs" target="_blank" rel="noopener">LinkedIn Jobs</a>,
+<a href="https://internship.aicte-india.org" target="_blank" rel="noopener">AICTE Internship Portal</a> and
+<a href="https://www.ncs.gov.in" target="_blank" rel="noopener">National Career Service</a>.</p>
+<p>No legitimate employer should ask you to pay to be hired.</p>
+</main>
+<script>
+let DATA=[
+ ['CUET (PG) 2027 — postgraduate applications','Admission','2027-01-11','NTA application window. MSc CS and MCA offerings/paper codes vary by university; check the target programme bulletin before applying.','https://nta.gov.in/exams/cuet-pg'],
+ ['CMI Computer Science Summer Internship 2027','Internship','2027-01-31','Official CMI page lists this application deadline. Check year-of-study and programming background eligibility.','https://www.cmi.ac.in/admissions/internships.php'],
+ ['NIMCET — MCA entrance notices','Admission','','Watch the official portal for the next cycle’s notice, brochure, eligibility and dates.','https://nimcet.admissions.nic.in/'],
+ ['MAH-MCA-CET — Maharashtra MCA entrance','Admission','','Watch Maharashtra State CET Cell for the current brochure, application window and exam updates.','https://cetcell.mahacet.org/'],
+ ['Delhi University MSc Computer Science admissions','Admission','','Check current programme eligibility and the CUET (PG) paper requirements on the department page.','https://cs.du.ac.in/admission/mcs/']
+];
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let saved=load('saved',[]),mine=load('mine',[]),watch=load('watch',null),only=false;
+const days=d=>Math.round((new Date(d+'T00:00')-new Date().setHours(0,0,0,0))/864e5);
+const match=(r,q,t)=>(!t||r[1]===t)&&(r[0]+r[1]+r[3]).toLowerCase().includes(q.toLowerCase());
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const link=(text,href)=>{const a=el('a',text);a.href=href;a.target='_blank';a.rel='noopener';return a};
+function cal(r){
+ const x=new Date(r[2]+'T12:00Z');x.setUTCDate(x.getUTCDate()-3);
+ const f=n=>n.toISOString().slice(0,10).replace(/-/g,''),a=f(x);x.setUTCDate(x.getUTCDate()+1);
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Apply now: '+r[0]+' (last date '+r[2]+')')+'&dates='+a+'/'+f(x);
+}
+function draw(){
+ const all=DATA.concat(mine).filter(r=>!r[2]||days(r[2])>=0).sort((a,b)=>(a[2]||'9').localeCompare(b[2]||'9'));
+ const rows=all.filter(r=>match(r,$('q').value,$('t').value)&&(!only||saved.includes(r[0])));
+ const soon=all.filter(r=>r[2]&&days(r[2])<=14&&(saved.includes(r[0])||(watch&&match(r,watch.q,watch.t))));
+ $('alert').textContent=soon.length?'Closing within 14 days: '+soon.map(r=>r[0]+' ('+(days(r[2])||'today')+(days(r[2])?' days':'')+')').join('; '):(saved.length||watch?'Nothing you follow closes in the next 14 days.':'Save an item or a search, and its deadlines will be flagged here when you open this page.');
+  $('list').replaceChildren(...rows.map(r=>{
+  const row=el('div',null,'row'),d=el('div',null,'d'),body=el('div'),act=el('div',null,'act');
+  d.append(el('b',r[2]?days(r[2]):'?'),el('span',r[2]?'days left':'date not set'));
+  const on=saved.includes(r[0]),b=el('button',on?'Saved':'Save');b.setAttribute('aria-pressed',on);
+  b.onclick=()=>{saved=on?saved.filter(n=>n!==r[0]):[...saved,r[0]];save('saved',saved);draw()};
+  act.append(b,link(r[4]?'Open source':'Search for official page',r[4]||'https://www.google.com/search?q='+encodeURIComponent(r[0]+' apply official')));
+  if(r[2])act.append(link('Remind me 3 days before',cal(r)));
+  body.append(el('h3',r[0]),el('p',r[1]+(r[2]?', last date '+new Date(r[2]+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long'}):'')+'. '+r[3]),act);
+  row.append(d,body);return row;
+ }));
+ if(!rows.length)$('list').append(el('p','No matches. Clear the search or add an opportunity below.'));
+}
+$('q').oninput=$('t').onchange=()=>{$('w').textContent='Alert me for this search';draw()};
+$('s').onclick=()=>{only=!only;$('s').setAttribute('aria-pressed',only);draw()};
+$('w').onclick=()=>{watch={q:$('q').value,t:$('t').value};save('watch',watch);$('w').textContent='Alert set';draw()};
+$('f').onsubmit=e=>{e.preventDefault();const v=new FormData(e.target),u=v.get('u');
+ mine.push([v.get('n'),v.get('t'),v.get('d'),'Added by you.',/^https?:/.test(u)?u:'']);save('mine',mine);e.target.reset();draw()};
+draw();
+fetch('./opportunities.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('feed unavailable');return r.json()}).then(feed=>{
+ const classify=x=>{const s=(x.title+' '+x.description).toLowerCase();if(/scholarship|fellowship|financial aid|stipend/.test(s))return'Fellowship';if(/mca|admission|entrance|postgraduate|masters|master/.test(s))return'Admission';if(/research|summer school|faculty|lab /.test(s))return'Fellowship';return'Internship'};
+ const live=(feed.items||[]).map(x=>[x.title,classify(x),'',`${x.description||'Recent opportunity lead.'} Source: ${x.source||'Public feed'}${x.published?' · Published '+new Date(x.published).toLocaleDateString('en-IN'):''}. Confirm current dates and eligibility at the source.`,x.url]);
+ const known=new Set(DATA.map(x=>x[0].toLowerCase()));DATA=[...DATA,...live.filter(x=>!known.has(x[0].toLowerCase()))];
+ draw();
+}).catch(()=>{ $('alert').textContent='Showing built-in entrance leads. Automatic updates load after this page is deployed and the scheduled feed runs.'; draw(); });
+</script>
+</body>
+</html>
